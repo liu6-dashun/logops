@@ -1,0 +1,24 @@
+services:
+  web:
+    build: .
+    container_name: logops-web
+    entrypoint: []
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    volumes:
+      - ./out:/usr/share/nginx/html/report:ro
+      - nginx-cache:/var/cache/nginx
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: unless-stopped
+
+volumes:
+  nginx-cache:
