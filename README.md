@@ -16,11 +16,7 @@
 chmod +x *.sh
 ./init.sh
 ./deploy.sh
-
-
-
-
-
+```
 部署成功后访问：
 
 http://localhost:8080
